@@ -10,10 +10,9 @@ from sklearn.model_selection import train_test_split,GridSearchCV
 from urllib.parse import urlparse
 
 import mlflow
+from dotenv import load_dotenv
 
-os.environ['MLFLOW_TRACKING_URI']="https://dagshub.com/dheerajchoudhary2002/MLPipeline.mlflow"
-os.environ['MLFLOW_TRACKING_USERNAME']="dheerajchoudhary2002"
-os.environ["MLFLOW_TRACKING_PASSWORD"]="REDACTED-ROTATE-THIS-TOKEN"
+load_dotenv()
 
 def hyperparameter_tuning(X_train,y_train,param_grid):
     rf=RandomForestClassifier()
@@ -30,7 +29,7 @@ def train(data_path,model_path,random_state,n_estimators,max_depth):
     X=data.drop(columns=["Outcome"])
     y=data['Outcome']
 
-    mlflow.set_tracking_uri("https://dagshub.com/dheerajchoudhary2002/MLPipeline.mlflow")
+    mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI"))
 
 
     ## start the MLFLOW run

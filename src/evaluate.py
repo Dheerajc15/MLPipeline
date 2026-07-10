@@ -5,11 +5,9 @@ import yaml
 import os
 import mlflow
 from urllib.parse import urlparse
+from dotenv import load_dotenv
 
-
-os.environ['MLFLOW_TRACKING_URI']="https://dagshub.com/dheerajchoudhary2002/MLPipeline.mlflow"
-os.environ['MLFLOW_TRACKING_USERNAME']="dheerajchoudhary2002"
-os.environ["MLFLOW_TRACKING_PASSWORD"]="REDACTED-ROTATE-THIS-TOKEN"
+load_dotenv()
 
 
 # Load parameters from params.yaml
@@ -20,7 +18,7 @@ def evaluate(data_path,model_path):
     X = data.drop(columns=["Outcome"])
     y = data["Outcome"]
 
-    mlflow.set_tracking_uri("https://dagshub.com/dheerajchoudhary2002/MLPipeline.mlflow")
+    mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI"))
 
     ## load the model from the disk
     model=pickle.load(open(model_path,'rb'))
